@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><pre id="out">RUN</pre>
+<script src="../js/q1.js"></script><script src="../js/q2.js"></script>
+<script>
+const strip=h=>h.replace(/<svg[\s\S]*?<\/svg>/g,'[img]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const want=(new URLSearchParams(location.search).get('g')||'').split(',');
+const out=[];
+Object.keys(CC.G).forEach(cat=>CC.G[cat].forEach(g=>{
+  if(!want.includes(g.id))return;
+  for(let k=0;k<3;k++){ const d=Math.min(g.dmax,Math.max(g.dmin,3+k)); const rng=CC.H.makeRng(777+k*13+g.id.length); let q=null; for(let t=0;t<100&&!q;t++)q=g.fn(rng,d);
+    if(!q){out.push('## '+g.id+' NULL');continue;}
+    out.push('## '+cat+'/'+g.id+' d'+d+'\nQ: '+strip(q.prompt)+'\nV: '+strip(q.visual)+'\nO: '+q.options.map((o,i)=>'ABCD'[i]+'='+strip(o)).join(' | ')+'\n=> '+'ABCD'[q.answer]+'\nE: '+strip(q.explain)+'\n');}
+}));
+document.getElementById('out').textContent=out.join('\n');
+</script></body></html>
