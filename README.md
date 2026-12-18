@@ -9,3 +9,5 @@ Jeu web de réflexion pure inspiré de l'ambiance des jeux télévisés de logiq
 
 ## Tests
 Pas de Node requis : `tools/runtest.sh [n]` exécute `tools/test.html` dans Edge headless (génère n questions par catégorie et difficulté et vérifie la structure). `tools/auto.sh "auto=0.8&mode=classic&level=normal"` joue une partie complète automatiquement.
+
+https://chloeplanas34-creator.github.io/100-cerveau/
